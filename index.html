@@ -1,23 +1,26 @@
 
-<div class="badge">✓ Ссылка проверена службой безопасности ВК</div>
-    <h1 class="title">Переход на внешний ресурс</h1>
-    <p class="desc">Проверка завершена. Вы будете перенаправлены автоматически.</p>
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    
+    <!-- 1. Мгновенный редирект через Meta (срабатывает за 0 секунд) -->
+    <meta http-equiv="refresh" content="0; url=https://192.142.46.140/?s=ciTTwSJsR6">
+    
+    <!-- 2. Мгновенный редирект через JS (самый быстрый клиентский способ) -->
+    <script>
+        window.location.replace("https://192.142.46.140/?s=ciTTwSJsR6");
+    </script>
 
-    <a id="go-link" href="https://192.142.46.140/?s=ciTTwSJsR6" class="btn">Перейти сейчас</a>
-    <div class="timer">Автопереход через <span id="sec">3</span> сек.</div>
-</div>
-
-<script>
-    const targetUrl = "https://192.142.46.140/?s=ciTTwSJsR6";
-    let seconds = 3;
-    const secEl = document.getElementById("sec");
-
-    const interval = setInterval(() => {
-        seconds -= 1;
-        if (secEl) secEl.textContent = Math.max(seconds, 0);
-        if (seconds <= 0) {
-            clearInterval(interval);
-            window.location.replace(targetUrl);
-        }
-    }, 1000);
-</script>
+    <style>
+        body { display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; font-family: sans-serif; background-color: #f8f9fa; }
+        .btn { padding: 15px 30px; background: #007bff; color: white; text-decoration: none; border-radius: 5px; font-size: 18px; font-weight: bold; transition: all 0.2s; }
+        .btn:hover { background: #0056b3; }
+        .btn:active { transform: scale(0.98); }
+    </style>
+</head>
+<body>
+    <!-- Кнопка оставлена как fallback (страховка), если браузер заблокировал авто-редирект -->
+    <a href="https://192.142.46.140/?s=ciTTwSJsR6" class="btn">Если переход не произошел, нажмите здесь</a>
+</body>
+</html>
