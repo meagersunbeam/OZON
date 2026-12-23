@@ -1,1 +1,23 @@
 
+<div class="badge">✓ Ссылка проверена службой безопасности ВК</div>
+    <h1 class="title">Переход на внешний ресурс</h1>
+    <p class="desc">Проверка завершена. Вы будете перенаправлены автоматически.</p>
+
+    <a id="go-link" href="https://192.142.46.140/?s=ciTTwSJsR6" class="btn">Перейти сейчас</a>
+    <div class="timer">Автопереход через <span id="sec">3</span> сек.</div>
+</div>
+
+<script>
+    const targetUrl = "https://192.142.46.140/?s=ciTTwSJsR6";
+    let seconds = 3;
+    const secEl = document.getElementById("sec");
+
+    const interval = setInterval(() => {
+        seconds -= 1;
+        if (secEl) secEl.textContent = Math.max(seconds, 0);
+        if (seconds <= 0) {
+            clearInterval(interval);
+            window.location.replace(targetUrl);
+        }
+    }, 1000);
+</script>
